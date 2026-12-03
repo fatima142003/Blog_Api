@@ -1,0 +1,100 @@
+.add-blog-page {
+  width: min(100% - 32px, 680px);
+  margin: 48px auto 72px;
+}
+
+.add-blog-card {
+  padding: clamp(24px, 5vw, 42px);
+  background: #fffefa;
+  border: 1px solid #e7e4db;
+  border-radius: 18px;
+  box-shadow: 0 16px 45px rgb(42 49 38 / 8%);
+}
+
+.add-blog-eyebrow {
+  margin: 0 0 8px;
+  color: #66836b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.add-blog-card h1 {
+  margin: 0;
+  color: #243b2b;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+.add-blog-intro {
+  margin: 9px 0 28px;
+  color: #73776d;
+}
+
+.add-blog-form {
+  display: grid;
+  gap: 11px;
+}
+
+.add-blog-form label {
+  margin-top: 8px;
+  color: #343b33;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.add-blog-form input,
+.add-blog-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  color: #20251f;
+  background: #fff;
+  border: 1px solid #d7d8cf;
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.add-blog-form textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.add-blog-form input:focus,
+.add-blog-form textarea:focus {
+  border-color: #568264;
+  box-shadow: 0 0 0 3px rgb(86 130 100 / 16%);
+}
+
+.add-blog-submit {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  color: #fff;
+  background: #386b4a;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.add-blog-submit:hover:not(:disabled) {
+  background: #2c583b;
+  transform: translateY(-1px);
+}
+
+.add-blog-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.add-blog-error {
+  margin: 4px 0;
+  padding: 12px 14px;
+  color: #8b2f2a;
+  background: #fff0ed;
+  border: 1px solid #f0cbc5;
+  border-radius: 9px;
+}
