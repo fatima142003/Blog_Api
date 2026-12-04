@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { getAuthToken } from "./auth.js";
+import { EndPoints_API } from "./api.js";
 
 
 export default function DeleteBlog() {
@@ -17,7 +18,7 @@ export default function DeleteBlog() {
 
     const fetchBlog = async () => {
       try {
-        const response = await axios.get(import.meta.env.VITE_API_URL_GET_BLOGS, {
+        const response = await axios.get(EndPoints_API.BLOGS.GET_ALL, {
           signal: controller.signal,
         });
 
@@ -55,7 +56,7 @@ export default function DeleteBlog() {
       const token = getAuthToken();
       if (!token) throw new Error("Please log in before deleting a blog.");
 
-      await axios.patch(`${import.meta.env.VITE_API_URL_UPDATE_BLOG}/${id}`,{isDeleted:true}, {
+      await axios.patch(`${EndPoints_API.BLOGS.UPDATE}/${id}`,{isDeleted:true}, {
 
         headers: {
           Authorization: `Bearer ${token}`,

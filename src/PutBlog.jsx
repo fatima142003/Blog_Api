@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import "./putBlog.css";
 import { getAuthToken } from "./auth.js";
+import { EndPoints_API } from "./api.js";
 
 export default function UpdateBlog() {
   const { id } = useParams();
@@ -19,7 +20,7 @@ export default function UpdateBlog() {
 
     const fetchBlog = async () => {
       try {
-        const response = await axios.get(import.meta.env.VITE_API_URL_GET_BLOGS, { signal: controller.signal });
+        const response = await axios.get(EndPoints_API.BLOGS.GET_ALL, { signal: controller.signal });
         const posts = Array.isArray(response.data?.data) ? response.data.data : [];
         const post = posts.find((item) => item?._id === id);
 
@@ -67,7 +68,7 @@ export default function UpdateBlog() {
       const token = getAuthToken();
       if (!token) throw new Error("Please log in before updating a blog.");
 
-      await axios.patch(`${import.meta.env.VITE_API_URL_UPDATE_BLOG}/${id}`, updatedFields, {
+      await axios.patch(`${EndPoints_API.BLOGS.UPDATE}/${id}`, updatedFields, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

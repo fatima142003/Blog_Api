@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { EndPoints_API } from "./api.js";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -52,7 +53,7 @@ export default function Register() {
         password: formData.password,
         fullName: formData.name.trim(),
       };
-      await axios.post(import.meta.env.VITE_API_URL_REGISTER, registrationData);
+      await axios.post(EndPoints_API.AUTH.REGISTER, registrationData);
       navigate("/login", { replace: true, state: { message: "Registration successful. Please log in." } });
     } catch (requestError) {
       setError(

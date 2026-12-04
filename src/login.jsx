@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { TOKEN_STORAGE_KEY, USER_DETAILS_STORAGE_KEY } from "./auth.js";
+import { EndPoints_API } from "./api.js";
 
 
 
@@ -38,7 +39,7 @@ const [error, setError] = useState("");
     setError("");
 
     try {
-      const response = await axios.post(import.meta.env.VITE_API_URL_LOGIN, formData);
+      const response = await axios.post(EndPoints_API.AUTH.LOGIN, formData);
       const token =
         response.data?.token ??
         response.data?.accessToken ??

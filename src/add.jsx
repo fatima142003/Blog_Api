@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./add.css";
 import { getAuthToken } from "./auth.js";
+import { EndPoints_API } from "./api.js";
 
 export default function AddBlog() {
   const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function AddBlog() {
       const token = getAuthToken();
       if (!token) throw new Error("Please log in before adding a blog.");
 
-      await axios.post(import.meta.env.VITE_API_URL_ADD_BLOG, formData, {
+      await axios.post(EndPoints_API.BLOGS.ADD, formData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       navigate("/blogs", { state: { message: "Blog added successfully." } });

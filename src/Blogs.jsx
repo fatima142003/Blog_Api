@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { EndPoints_API } from "./api.js";
 export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,7 +16,7 @@ export default function Blogs() {
 
     async function loadBlogs() {
       try {
-        const response = await axios.get(import.meta.env.VITE_API_URL_GET_BLOGS, {
+        const response = await axios.get(EndPoints_API.BLOGS.GET_ALL, {
           signal: controller.signal
         });
 
