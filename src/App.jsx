@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation ,NavLink} from "react-router-dom";
 import Blogs from "./Blogs.jsx";
 import AddBlog from "./add.jsx";
 import Login from "./login.jsx";
@@ -7,6 +7,7 @@ import PutBlog from "./PutBlog.jsx";
 import DeleteBlog from "./Delete.jsx";
 import Logout from "./logut.jsx";
 import { getAuthToken } from "./auth.js";
+import "./App.css";
 
 function RequireAuth({ children }) {
   return getAuthToken() ? children : <Navigate to="/login" replace />;
@@ -20,9 +21,11 @@ function AppRoutes() {
       <header className="site-header">
         <nav aria-label="Main navigation">
           {signedIn ? <>
-            <Link to="/blogs">Blogs</Link>
-            <Link to="/add-blog">Add Blog</Link>
-            <Link to="/logout">Logout</Link>
+            <NavLink to="/blogs">Blogs</NavLink>
+         
+
+            <NavLink to="/add-blog">Add Blog</NavLink>
+            <NavLink to="/logout">Logout</NavLink>
           </> : <>
             <Link to="/login">Login</Link>
             <Link to="/register">Register</Link>

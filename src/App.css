@@ -1,0 +1,18 @@
+.site-header nav {
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+  background-color: #222;
+}
+
+.site-header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.site-header nav a.active {
+  color: #00d4a6;
+  font-weight: bold;
+  border-bottom: 2px solid #00d4a6;
+}
