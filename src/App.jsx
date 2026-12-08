@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation ,NavLink} from "react-router-dom";
+
 import Blogs from "./Blogs.jsx";
 import AddBlog from "./add.jsx";
 import Login from "./login.jsx";
@@ -19,6 +20,8 @@ function AppRoutes() {
 
   return <>
       <header className="site-header">
+      
+
         <nav aria-label="Main navigation">
           {signedIn ? <>
             <NavLink to="/blogs">Blogs</NavLink>
